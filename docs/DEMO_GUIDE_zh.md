@@ -195,6 +195,17 @@ python3 -c "from authlab.security import totp_at; print(totp_at('貼上你的_TO
 > 平台 passkey 是 backup-eligible 的 WebAuthn 憑證；它綁定 RP ID 與 origin。
 > 但「綁定」只有在 RP 真的檢查 origin 時才有意義，這是後面 P3/P4 的重點。
 
+#### 步驟 5.5：打開「協定檢視」
+
+1. 點上方 **Protocol／協定檢視**（或控制台右上「Inspect protocol」）。
+2. 指出 `rpIdHash`、UP/UV/BE/BS flags、`clientDataJSON.origin`、challenge、
+   signature、account binding 與 counter。
+3. 登出後再用 passkey 登入，重新整理頁面，指出 counter 的
+   `stored → new` 變化。
+
+> 這一頁把瀏覽器送出的 `clientDataJSON` 與 `authenticatorData` 解碼成
+> 逐項檢查表；P3/P4 的差別就是 **Origin allowlist** 這一列。
+
 #### 步驟 6：復原流程（可選，建議用另一個測試帳號）
 
 1. 登出。

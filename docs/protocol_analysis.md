@@ -488,6 +488,10 @@ email.
 | Session revocation | `authlab/security.py` (`revoke_all_sessions`) |
 | Lab instrumentation | `authlab/routes/lab.py` |
 | Browser serialization | `authlab/static/app.js` |
+| Ceremony decoding + decision table | `authlab/protocol_inspector.py` |
+| Inspector UI | `authlab/routes/pages.py` (`/protocol`), `authlab/templates/protocol.html` |
+| Health probe | `authlab/routes/pages.py` (`/healthz`) |
+| Deployment | `Dockerfile`, `render.yaml`, `wsgi.py`, `docs/DEPLOYMENT.md` |
 
 ## 9. Summary
 

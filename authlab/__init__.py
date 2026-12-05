@@ -20,18 +20,36 @@ from .security import current_user
 def create_app(test_config: dict | None = None) -> Flask:
     app = Flask(__name__, instance_relative_config=False)
 
+    if os.environ.get("AUTHLAB_BEHIND_PROXY", "0") == "1":
+        # Trust exactly one TLS-terminating proxy (Render, Fly, nginx, Caddy).
+        # This makes request.is_secure and url_for(..., _external=True)
+        # generate https:// URLs, which WebAuthn and secure cookies need.
+        from werkzeug.middleware.proxy_fix import ProxyFix
+        app.wsgi_app = ProxyFix(
+            app.wsgi_app, x_for=1, x_proto=1, x_host=1, x_port=1
+        )
+
     default_db = os.path.join(os.getcwd(), "authlab.sqlite3")
-    origins = os.environ.get(
-        "AUTHLAB_ORIGINS",
-        "http://localhost:5010,http://127.0.0.1:5010",
-    )
+    public_host = (
+        os.environ.get("AUTHLAB_PUBLIC_HOST")
+        or os.environ.get("RENDER_EXTERNAL_HOSTNAME")
+        or ""
+    ).strip()
+    default_rp_id = os.environ.get("AUTHLAB_RP_ID") or public_host or "localhost"
+    default_origins = os.environ.get("AUTHLAB_ORIGINS")
+    if not default_origins:
+        default_origins = (
+            f"https://{default_rp_id}"
+            if default_rp_id != "localhost"
+            else "http://localhost:5010,http://127.0.0.1:5010"
+        )
 
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("AUTHLAB_SECRET_KEY", "dev-only-change-me"),
         DB_PATH=os.environ.get("AUTHLAB_DB", default_db),
-        RP_ID=os.environ.get("AUTHLAB_RP_ID", "localhost"),
+        RP_ID=default_rp_id,
         RP_NAME=os.environ.get("AUTHLAB_RP_NAME", "AuthLab"),
-        ORIGINS=[o.strip() for o in origins.split(",") if o.strip()],
+        ORIGINS=[o.strip() for o in default_origins.split(",") if o.strip()],
         LAB_MODE=os.environ.get("AUTHLAB_LAB", "0") == "1",
         LAB_TOKEN=os.environ.get("AUTHLAB_LAB_TOKEN", "lab-dev-token"),
         SESSION_TTL=int(os.environ.get("AUTHLAB_SESSION_TTL", 60 * 60 * 8)),
@@ -89,6 +107,10 @@ def create_app(test_config: dict | None = None) -> Flask:
             "style-src 'self' 'unsafe-inline'; img-src 'self' data:; "
             "connect-src 'self'; frame-ancestors 'none'",
         )
+        if request.is_secure:
+            response.headers.setdefault(
+                "Strict-Transport-Security", "max-age=31536000"
+            )
         return response
 
     @app.errorhandler(400)

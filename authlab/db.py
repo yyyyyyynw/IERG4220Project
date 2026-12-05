@@ -48,6 +48,20 @@ CREATE TABLE IF NOT EXISTS flows (
     used        INTEGER NOT NULL DEFAULT 0
 );
 
+CREATE TABLE IF NOT EXISTS ceremonies (
+    id            INTEGER PRIMARY KEY AUTOINCREMENT,
+    ts            REAL NOT NULL,
+    user_id       INTEGER,
+    username      TEXT,
+    purpose       TEXT NOT NULL,
+    kind          TEXT,
+    policy        TEXT,
+    verdict       TEXT NOT NULL,
+    error         TEXT,
+    credential_id TEXT,
+    payload       TEXT NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS sessions (
     token_hash  TEXT PRIMARY KEY,
     user_id     INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
@@ -97,6 +111,8 @@ CREATE INDEX IF NOT EXISTS idx_credentials_user ON credentials(user_id);
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
 CREATE INDEX IF NOT EXISTS idx_audit_ts ON audit_log(ts);
 CREATE INDEX IF NOT EXISTS idx_flows_expiry ON flows(expires_at);
+CREATE INDEX IF NOT EXISTS idx_ceremonies_ts ON ceremonies(ts);
+CREATE INDEX IF NOT EXISTS idx_ceremonies_user ON ceremonies(user_id);
 """
 
 

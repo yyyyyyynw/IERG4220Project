@@ -13,6 +13,7 @@
     <a href="{{ url_for('pages.index') }}">{{ t('nav.overview') }}</a>
     {% if current_user %}
       <a href="{{ url_for('pages.dashboard') }}">{{ t('nav.dashboard') }}</a>
+      <a href="{{ url_for('pages.protocol') }}">{{ t('nav.protocol') }}</a>
       {% if config.LAB_MODE %}<a href="{{ url_for('pages.lab') }}">{{ t('nav.lab') }}</a>{% endif %}
       <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
         <button class="linklike" type="submit">{{ t('nav.signout') }}</button>

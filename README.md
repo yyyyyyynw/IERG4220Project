@@ -37,6 +37,47 @@ Touch ID / Windows Hello; a hardware key is a USB/NFC FIDO2 key.
 > Use `http://localhost:5010`, not `http://127.0.0.1:5010`: the default RP ID is
 > `localhost`, and a WebAuthn RP ID must be a suffix of the origin's host.
 
+### Protocol inspector
+
+Sign in, add a passkey, then open `/protocol`. The page decodes the last
+ceremony into `clientDataJSON` and `authenticatorData` and shows the verifier's
+decision table: challenge, origin allowlist, `rpIdHash`, UP/UV flags, signature,
+account binding, counter policy, and credential freshness. It is the concrete
+protocol view behind the login screen and is recorded for both successful and
+failed ceremonies.
+
+The implementation is in `authlab/protocol_inspector.py` (decoding and decision
+rows) and `authlab/routes/pages.py` (`/protocol`). See
+[`docs/TECHNICAL_DEMO.md`](docs/TECHNICAL_DEMO.md) for a five-minute walkthrough.
+
+### Tests
+
+```bash
+python3 -m pip install -r requirements-dev.txt
+python3 -m pytest -q
+```
+
+The suite covers the TOTP window/replay rules, the signature-counter policy
+matrix, the protocol decision-table builder, and the `/healthz` and `/protocol`
+routes.
+
+### Deployment
+
+The repository includes a `Dockerfile`, a `render.yaml` blueprint, a `wsgi.py`
+entry point, and a `/healthz` probe. A public WebAuthn deployment needs HTTPS
+and an RP ID that matches the origin host.
+
+```bash
+docker build -t authlab .
+docker run --rm -p 8000:8000 \
+  -e AUTHLAB_RP_ID=localhost \
+  -e AUTHLAB_ORIGINS=http://localhost:8000 \
+  -v authlab-data:/data authlab
+```
+
+See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for Render, Docker/VM, Fly.io,
+environment variables, and the production checklist.
+
 ### Interface language
 
 The UI supports English and Traditional Chinese (繁體中文). Use the
@@ -132,7 +173,9 @@ authlab/                  Flask testbed (RP, TOTP, recovery, lab controls)
   i18n.py                 English / Traditional Chinese UI catalog
   security.py             scrypt, RFC 6238 TOTP, sessions, flows
   webauthn_service.py     explicit py_webauthn wrappers and counter policy
+  protocol_inspector.py   decoded clientData/authData + verifier decision table
   static/app.js           browser WebAuthn serialization + timing capture
+  templates/protocol.html /protocol inspector page
 experiments/
   harness.py              Playwright/CDP lab, virtual authenticators, helpers
   phishing_server.py      hostile lookalike reverse proxy (research only)
@@ -152,10 +195,20 @@ docs/
   experiment_design.md    variables, controls, procedure, validity
   ethics.md               research ethics and safe-use boundaries
   slides.md               12–15 minute presentation deck
+  DEPLOYMENT.md           Docker / Render / Fly.io deployment guide
+  TECHNICAL_DEMO.md       concrete protocol walkthrough for the supervisor demo
+  DEMO_RUNBOOK_windows_zh.md  Windows demo runbook
 survey/
   study_protocol.md       human-subject protocol (not executed)
   questionnaire.md        SUS, NASA-TLX, trust, preference items
   analyze_survey.py       analysis pipeline with --selftest
+tests/
+  test_security.py        TOTP window/replay, counter policy, password policy
+  test_protocol_inspector.py  decoded messages and verifier decision table
+  test_app.py             /healthz and /protocol routes
+Dockerfile                production image (gunicorn, non-root, one writer)
+render.yaml               Render blueprint with the /healthz probe
+wsgi.py                   WSGI entry point for container deployments
 README.md
 ```
 

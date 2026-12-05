@@ -190,3 +190,18 @@ input:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px rgba(147, 197
 .code { background: #0e1529; border: 1px solid var(--line); border-radius: 10px; padding: 12px; overflow-x: auto; font-size: 12px; }
 .inline-form { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 .inline-form input { width: auto; flex: 1 1 150px; }
+
+/* Protocol inspector */
+.head-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.section-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.section-head h2 { margin-bottom: 0; }
+.pill.bad { color: var(--bad); border-color: rgba(248, 113, 113, .45); }
+.check-pass { color: var(--good); font-weight: 700; letter-spacing: .04em; }
+.check-fail { color: var(--bad); font-weight: 700; letter-spacing: .04em; }
+.check-skip { color: var(--muted); letter-spacing: .04em; }
+.table td.mono { word-break: break-all; }
+.kv { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 7px 14px; margin: 0; font-size: 14px; }
+.kv dt { color: var(--muted); }
+.kv dd { margin: 0; word-break: break-all; }
+pre.raw { max-height: 420px; overflow: auto; background: #0e1529; border: 1px solid var(--line); border-radius: 8px; padding: 12px; font-size: 12px; }
+@media (max-width: 760px) { .kv { grid-template-columns: 1fr; } .kv dt { margin-top: 8px; } }

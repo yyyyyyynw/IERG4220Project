@@ -589,6 +589,20 @@ wall-clock time around the Playwright action; the proxy scenarios also record
 server-side verify time. The `X-AuthLab-Lab` token is random per `Lab` instance
 and is never enabled in normal mode.
 
+#### 4.8.1 Protocol inspector
+
+Successful and failed WebAuthn ceremonies are also decoded into a persistable
+record (`authlab/protocol_inspector.py`). For each ceremony the inspector keeps
+the signed `clientDataJSON` fields (`type`, `challenge`, `origin`,
+`crossOrigin`), the `authenticatorData` fields (`rpIdHash`, the UP/UV/BE/BS
+flags, `signCount`, AAGUID), and a decision table with one row per verifier
+check: flow single-use, client-data type, challenge, origin allowlist,
+`rpIdHash`, UP, UV, signature, account binding, counter policy, and credential
+freshness. The `/protocol` page renders both the latest ceremony and a short
+history. This makes the strict/permissive difference a visible `origin` row
+rather than an assertion in prose, and it records rejected ceremonies as well
+as accepted ones.
+
 ### 4.9 Why a custom testbed?
 
 A framework would hide exactly the decisions under test: origin checking,
@@ -596,6 +610,17 @@ counter policy, flow consumption, and recovery ordering. AuthLab keeps those
 decisions visible in a few hundred lines of application code. The cost is that
 it is not production-hardened; the benefit is that each experiment has a clear
 causal interpretation.
+
+### 4.10 Deployment
+
+The testbed ships as a Docker image (`Dockerfile`) with a Gunicorn entry point
+(`wsgi.py`), one SQLite writer, a non-root user, and a `/healthz` probe. A
+`render.yaml` blueprint deploys it as a web service; RP ID and origin are
+derived from the public hostname or configured explicitly. HTTPS is required
+outside `localhost`, and one trusted proxy hop is handled by Werkzeug
+`ProxyFix` when `AUTHLAB_BEHIND_PROXY=1`. Deployment does not change any
+verifier decision: it only makes the same strict verifier available at a URL a
+supervisor can open.
 
 ---
 
@@ -1250,6 +1275,11 @@ https://flask.palletsprojects.com/
    `scenarios`, `latency`, `error_paths`, and `protocol_checks`.
 7. The raw result hash for the checked-in run is
    `0553d4be5ea16dd04520567b700fe4863b3812300a7747eac15a708b779c3fe4`.
+8. Run `python3 -m pytest -q` for the deterministic verifier/TOTP tests (14
+   tests, no browser required).
+9. Run `python3 run.py`, open `/protocol` after adding a passkey, and check
+   `/healthz`. Container/platform deployment is described in
+   `docs/DEPLOYMENT.md`.
 
 The suite is deterministic in protocol outcomes. Latency varies by machine;
 the checked-in timings are from the environment in §5.2.

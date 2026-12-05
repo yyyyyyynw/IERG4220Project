@@ -276,3 +276,48 @@ Controls that matter:
 
 **Speaker notes.** 最後留 2–3 分鐘問答。備用一張附錄投影片放原始數據位置與
 聯絡方式。
+
+---
+
+## Appendix A — Concrete verifier (backup slide)
+
+The login screen is backed by an inspectable decision table (`/protocol`):
+
+| Check | Code | Experiment |
+| --- | --- | --- |
+| Flow / challenge single use | `security.py:consume_flow` | R3/R4 |
+| Origin allowlist | `webauthn_service.py:expected_origin` | P3/P4, P6/P7 |
+| RP ID hash | `webauthn_service.py:expected_rp_id` | P2/P5 |
+| UP / UV flags | `require_user_presence/verification` | — |
+| Signature | py_webauthn | P3/P4 |
+| Account binding | `_finish_authentication` | — |
+| Counter policy | `counter_allows` | R5/R6/R7 |
+| Credential freshness | `register_verify` duplicate check | — |
+
+`authlab/protocol_inspector.py` decodes `clientDataJSON` and
+`authenticatorData` for both accepted and rejected ceremonies.
+
+> 中文：不是只講「有檢查」，而是把每一次檢查、預期值與實際值顯示出來。
+
+---
+
+## Appendix B — Live demo and deployment
+
+```powershell
+# strict verifier: 0/5 attack success
+# permissive verifier: 5/5 attack success
+.\.venv\Scripts\python.exe experiments\demo_p3p4.py
+
+# deterministic checks without a browser
+.\.venv\Scripts\python.exe -m pytest -q   # 14 passed
+
+# public demo: https://<service>.onrender.com/healthz
+```
+
+- The origin row is the only check that changes between P3 and P4.
+- `rpIdHash` passes in both: the browser allowed the subdomain.
+- Docker + Render blueprint + `/healthz` make the lab openable by URL.
+- HTTPS and an exact RP ID are required; `docs/DEPLOYMENT.md` covers both.
+
+> 中文：同一個憑證、同一個簽章，只差驗證器有沒有檢查 origin；部署讓老師
+> 可以直接開網址重跑。

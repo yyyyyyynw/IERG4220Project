@@ -1,0 +1,27 @@
+# Deploy AuthLab as a Docker web service on Render.
+# After the first deploy, use the generated https://<service>.onrender.com URL
+# as the WebAuthn RP ID and origin (see docs/DEPLOYMENT.md).
+services:
+  - type: web
+    name: authlab
+    runtime: docker
+    plan: free
+    healthCheckPath: /healthz
+    autoDeploy: true
+    envVars:
+      - key: AUTHLAB_BEHIND_PROXY
+        value: "1"
+      - key: AUTHLAB_LAB
+        value: "0"
+      - key: AUTHLAB_SHOW_RECOVERY_LINK
+        value: "0"
+      - key: AUTHLAB_SECRET_KEY
+        generateValue: true
+      # Optional overrides. Leave unset to derive them from
+      # RENDER_EXTERNAL_HOSTNAME (recommended for onrender.com).
+      # - key: AUTHLAB_RP_ID
+      #   sync: false
+      # - key: AUTHLAB_ORIGINS
+      #   sync: false
+      # Free instances are ephemeral; for persistent accounts attach a paid
+      # disk and set AUTHLAB_DB=/data/authlab.sqlite3.

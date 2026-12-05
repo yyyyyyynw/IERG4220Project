@@ -6,6 +6,7 @@ from flask import Blueprint, abort, current_app, jsonify, request
 from webauthn.helpers import bytes_to_base64url
 
 from ..db import execute, query_all, query_one
+from ..protocol_inspector import record_ceremony
 from ..security import (
     constant_time, consume_flow, create_session, current_user, json_body,
     log_event, now, require_login, set_session_cookie, store_flow,
@@ -75,6 +76,16 @@ def register_verify():
     try:
         verified = check_registration(credential, flow["challenge"])
     except Exception as exc:  # py_webauthn raises several specific types
+        record_ceremony(
+            user_id=flow["user_id"], username=current_user()["username"],
+            purpose="register", kind=kind, policy="strict",
+            flow=flow, credential=credential,
+            expected_rp_id=current_app.config["RP_ID"],
+            policy_origins=current_app.config["ORIGINS"],
+            strict_origins=current_app.config["ORIGINS"],
+            verdict="reject", error=f"verification: {exc}",
+            account_ok=True,
+        )
         log_event("webauthn_register", user_id=flow["user_id"],
                   username=current_user()["username"], method=kind,
                   success=False, detail=f"verify: {exc}")
@@ -82,6 +93,16 @@ def register_verify():
 
     cid = bytes_to_base64url(verified.credential_id)
     if query_one("SELECT id FROM credentials WHERE credential_id = ?", (cid,)):
+        record_ceremony(
+            user_id=flow["user_id"], username=current_user()["username"],
+            purpose="register", kind=kind, policy="strict",
+            flow=flow, credential=credential,
+            expected_rp_id=current_app.config["RP_ID"],
+            policy_origins=current_app.config["ORIGINS"],
+            strict_origins=current_app.config["ORIGINS"],
+            verdict="reject", error="credential_already_registered",
+            signature_ok=True, account_ok=True, credential_new=False,
+        )
         return jsonify(ok=False, error="credential_already_registered"), 409
 
     device_type = _device_type(verified)
@@ -92,6 +113,16 @@ def register_verify():
     # authenticator.  A backup-eligible credential on a roaming authenticator
     # is a different (and weaker) object.
     if kind == "hardware" and (backup_eligible or backup_state):
+        record_ceremony(
+            user_id=flow["user_id"], username=current_user()["username"],
+            purpose="register", kind=kind, policy="strict",
+            flow=flow, credential=credential,
+            expected_rp_id=current_app.config["RP_ID"],
+            policy_origins=current_app.config["ORIGINS"],
+            strict_origins=current_app.config["ORIGINS"],
+            verdict="reject", error="hardware_must_be_device_bound",
+            signature_ok=True, account_ok=True, credential_new=True,
+        )
         log_event("webauthn_register", user_id=flow["user_id"],
                   username=current_user()["username"], method=kind,
                   success=False, detail="hardware credential is backup eligible")
@@ -118,6 +149,16 @@ def register_verify():
     log_event("webauthn_register", user_id=flow["user_id"],
               username=current_user()["username"], method=kind, success=True,
               detail=f"{label}; device_type={device_type}; bs={backup_state}")
+    record_ceremony(
+        user_id=flow["user_id"], username=current_user()["username"],
+        purpose="register", kind=kind, policy="strict",
+        flow=flow, credential=credential,
+        expected_rp_id=current_app.config["RP_ID"],
+        policy_origins=current_app.config["ORIGINS"],
+        strict_origins=current_app.config["ORIGINS"],
+        verdict="accept", signature_ok=True, account_ok=True,
+        credential_new=True,
+    )
     return jsonify(
         ok=True,
         credential={
@@ -163,29 +204,56 @@ def login_options():
 
 def _finish_authentication(flow, credential: dict,
                            origins: list[str] | None = None,
-                           counter_policy: str | None = None):
+                           counter_policy: str | None = None,
+                           policy: str = "strict",
+                           strict_origins: list[str] | None = None):
     """Verify an assertion and return ``(user, details, error)``.
 
     ``error`` is a ``(reason, http_status)`` tuple.  All cryptographic checks
     (challenge, RP ID, origin, UV, signature) are delegated to py_webauthn;
     the counter policy and account binding are explicit here.
+
+    Every decision is also written to the protocol inspector.  ``policy`` is
+    the *origin* policy: ``strict`` checks the configured allowlist, while the
+    lab-only ``permissive`` mode trusts the client-supplied origin (P4/P7).
     """
+    config = current_app.config
+    strict = list(strict_origins or config["ORIGINS"])
+    policy_origins = list(origins or strict)
+    user = None
+
+    def record(verdict: str, error: str | None = None, **kwargs) -> None:
+        record_ceremony(
+            user_id=(user["id"] if user is not None else flow["user_id"]),
+            username=(user["username"] if user is not None else None),
+            purpose="authenticate", kind=flow["kind"], policy=policy,
+            flow=flow, credential=credential,
+            expected_rp_id=config["RP_ID"],
+            policy_origins=policy_origins, strict_origins=strict,
+            verdict=verdict, error=error, **kwargs,
+        )
+
     if not isinstance(credential, dict):
+        record("reject", "missing_credential")
         return None, None, ("missing_credential", 400)
 
     cid = credential_id_of(credential)
     cred = query_one("SELECT * FROM credentials WHERE credential_id = ?", (cid,))
     if cred is None:
+        record("reject", "unknown_credential")
         return None, None, ("unknown_credential", 401)
 
     flow_kind = flow["kind"]
     if flow_kind and flow_kind != DB_KIND_TO_FLOW[cred["kind"]]:
+        record("reject", "method_mismatch")
         return None, None, ("method_mismatch", 401)
     if flow["user_id"] is not None and flow["user_id"] != cred["user_id"]:
+        record("reject", "account_mismatch", account_ok=False)
         return None, None, ("account_mismatch", 401)
 
     user = _full_user(cred["user_id"])
     if user is None:
+        record("reject", "unknown_user")
         return None, None, ("unknown_user", 401)
 
     # If the authenticator returned a user handle it must identify the same
@@ -194,6 +262,7 @@ def _finish_authentication(flow, credential: dict,
     if handle:
         expected = bytes_to_base64url(user["webauthn_user_id"])
         if not constant_time(handle, expected):
+            record("reject", "user_handle_mismatch", account_ok=False)
             return None, None, ("user_handle_mismatch", 401)
 
     # Synced passkeys may not maintain a globally monotonic counter.  Let the
@@ -207,6 +276,8 @@ def _finish_authentication(flow, credential: dict,
             counter_floor=0 if synced else None,
         )
     except Exception as exc:
+        record("reject", f"authentication_verification_failed: {exc}",
+               account_ok=True)
         return None, None, (f"authentication_verification_failed: {exc}", 401)
 
     device_type = _device_type(verified)
@@ -216,14 +287,25 @@ def _finish_authentication(flow, credential: dict,
     # A roaming credential that claims backup eligibility is not a hardware
     # security key.  Reject it even if the signature is valid.
     if cred["kind"] == "roaming" and (backup_eligible or backup_state):
+        record("reject", "hardware_credential_is_backed_up",
+               signature_ok=True, account_ok=True)
         return None, None, ("hardware_credential_is_backed_up", 401)
 
-    policy = counter_policy or current_app.config["COUNTER_POLICY"]
+    counter_policy_name = counter_policy or config["COUNTER_POLICY"]
     ok, counter_reason = counter_allows(
         cred["kind"], backup_eligible, cred["sign_count"],
-        verified.new_sign_count, policy=policy,
+        verified.new_sign_count, policy=counter_policy_name,
     )
+    counter_info = {
+        "ok": ok,
+        "reason": counter_reason,
+        "stored": cred["sign_count"],
+        "new": verified.new_sign_count,
+        "policy": counter_policy_name,
+    }
     if not ok:
+        record("reject", "signature_counter_regression",
+               signature_ok=True, account_ok=True, counter=counter_info)
         log_event("webauthn_login", user_id=cred["user_id"],
                   username=user["username"], method=DB_KIND_TO_FLOW[cred["kind"]],
                   success=False,
@@ -250,6 +332,7 @@ def _finish_authentication(flow, credential: dict,
         "backup_state": backup_state,
         "origin": client_origin(credential),
     }
+    record("accept", signature_ok=True, account_ok=True, counter=counter_info)
     return user, details, None
 
 
@@ -316,7 +399,10 @@ def lab_login_verify():
         origins = [origin]
 
     user, details, error = _finish_authentication(
-        flow, credential, origins=origins, counter_policy="permissive" if policy == "permissive" else None
+        flow, credential, origins=origins,
+        counter_policy="permissive" if policy == "permissive" else None,
+        policy=policy,
+        strict_origins=current_app.config["ORIGINS"],
     )
     if error:
         reason, status = error

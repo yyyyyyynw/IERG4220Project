@@ -455,6 +455,107 @@ _STRINGS: dict[str, tuple[str, str]] = {
     ),
     "lab.u1_expected": ("measured + KLM model", "量測 + KLM 模型"),
     # ------------------------------------------------------------------
+    # Protocol inspector
+    # ------------------------------------------------------------------
+    "nav.protocol": ("Protocol", "協定檢視"),
+    "protocol.title": ("Protocol inspector — AuthLab", "協定檢視 — AuthLab"),
+    "protocol.eyebrow": ("Verifier inspection", "驗證器檢視"),
+    "protocol.h1": ("What the RP actually checked", "RP 實際檢查了什麼"),
+    "protocol.lede": (
+        "Every WebAuthn ceremony is decoded into clientDataJSON, "
+        "authenticatorData, and the verifier's decision table. This is the "
+        "protocol view behind the login screen.",
+        "每個 WebAuthn 儀式都會解碼成 clientDataJSON、authenticatorData 與"
+        "驗證器的判定表。這是登入畫面背後的協定視圖。",
+    ),
+    "protocol.open": ("Inspect protocol", "檢視協定"),
+    "protocol.config": ("Verifier configuration", "驗證器設定"),
+    "protocol.rp_id": ("RP ID", "RP ID"),
+    "protocol.origins": ("Accepted origins (strict)", "接受的來源（嚴格）"),
+    "protocol.counter_policy": ("Counter policy", "計數器政策"),
+    "protocol.uv": ("User verification", "使用者驗證"),
+    "protocol.uv_required": ("required (UP + UV)", "必要（UP + UV）"),
+    "protocol.flow_ttl": ("Challenge / flow TTL", "Challenge／flow 有效期"),
+    "protocol.challenge": ("Challenge", "Challenge"),
+    "protocol.challenge_value": (
+        "64 random bytes, single use", "64 隨機位元組，一次性"
+    ),
+    "protocol.latest": ("Latest ceremony", "最近一次儀式"),
+    "protocol.history": ("Recent ceremonies", "最近儀式"),
+    "protocol.no_ceremony": (
+        "No WebAuthn ceremony recorded yet.", "尚未記錄任何 WebAuthn 儀式。"
+    ),
+    "protocol.no_ceremony_hint": (
+        "Add a passkey or sign in with one, then reload this page.",
+        "新增通行金鑰或用它登入，然後重新載入此頁。",
+    ),
+    "protocol.verdict": ("Verdict", "判定"),
+    "protocol.accept": ("ACCEPT", "接受"),
+    "protocol.reject": ("REJECT", "拒絕"),
+    "protocol.purpose": ("Purpose", "目的"),
+    "protocol.kind": ("Kind", "類型"),
+    "protocol.policy": ("Origin policy", "來源政策"),
+    "protocol.user": ("User", "使用者"),
+    "protocol.time": ("Time", "時間"),
+    "protocol.credential": ("Credential ID", "憑證 ID"),
+    "protocol.client_data": ("clientDataJSON (decoded)", "clientDataJSON（解碼）"),
+    "protocol.auth_data": (
+        "authenticatorData (decoded)", "authenticatorData（解碼）"
+    ),
+    "protocol.checks": ("Verifier decision table", "驗證器判定表"),
+    "protocol.check": ("Check", "檢查"),
+    "protocol.result": ("Result", "結果"),
+    "protocol.expected": ("Expected", "預期"),
+    "protocol.observed": ("Observed", "實際"),
+    "protocol.note": ("Note", "備註"),
+    "protocol.pass": ("PASS", "通過"),
+    "protocol.fail": ("FAIL", "失敗"),
+    "protocol.skip": ("N/A", "不適用"),
+    "protocol.raw": ("Raw inspector record (JSON)", "原始檢視紀錄（JSON）"),
+    "protocol.client_type": ("clientData.type", "clientData.type"),
+    "protocol.challenge_field": ("clientData.challenge", "clientData.challenge"),
+    "protocol.origin_field": ("clientData.origin", "clientData.origin"),
+    "protocol.cross_origin": ("clientData.crossOrigin", "clientData.crossOrigin"),
+    "protocol.rp_hash_field": ("rpIdHash", "rpIdHash"),
+    "protocol.flags_field": ("flags", "flags"),
+    "protocol.sign_count_field": ("signCount", "signCount"),
+    "protocol.aaguid_field": ("AAGUID", "AAGUID"),
+    "protocol.up": ("UP (user presence)", "UP（使用者存在）"),
+    "protocol.uv_flag": ("UV (user verification)", "UV（使用者驗證）"),
+    "protocol.be": ("BE (backup eligible)", "BE（可備份）"),
+    "protocol.bs": ("BS (backed up)", "BS（已備份）"),
+    "protocol.policy_note_permissive": (
+        "Accepted only because the verifier trusted clientDataJSON.origin "
+        "(permissive policy).",
+        "只因驗證器信任 clientDataJSON.origin（寬鬆政策）而接受。",
+    ),
+    "protocol.check.flow_single_use": (
+        "Flow / challenge single use", "Flow／challenge 一次性"
+    ),
+    "protocol.check.client_type": ("clientData type", "clientData 類型"),
+    "protocol.check.challenge": (
+        "Challenge matches stored flow", "Challenge 符合儲存的 flow"
+    ),
+    "protocol.check.origin": ("Origin allowlist", "來源允許清單"),
+    "protocol.check.rp_id_hash": ("RP ID hash", "RP ID 雜湊"),
+    "protocol.check.user_presence": ("User presence (UP)", "使用者存在（UP）"),
+    "protocol.check.user_verification": (
+        "User verification (UV)", "使用者驗證（UV）"
+    ),
+    "protocol.check.signature": ("Signature", "簽章"),
+    "protocol.check.account_binding": (
+        "Credential / account binding", "憑證／帳號綁定"
+    ),
+    "protocol.check.counter": ("Signature counter", "簽章計數器"),
+    "protocol.check.credential_new": ("Credential is new", "憑證是新的"),
+    "protocol.kind.passkey": ("platform / synced passkey", "平台／同步通行金鑰"),
+    "protocol.kind.hardware": ("roaming / hardware key", "漫遊／硬體金鑰"),
+    "protocol.purpose.register": ("registration", "註冊"),
+    "protocol.purpose.authenticate": ("authentication", "登入"),
+    "protocol.policy.strict": ("strict", "嚴格"),
+    "protocol.policy.permissive": ("permissive", "寬鬆"),
+    "protocol.value_absent": ("—", "—"),
+    # ------------------------------------------------------------------
     # Browser-side status strings (app.js)
     # ------------------------------------------------------------------
     "js.waiting": ("Waiting for authenticator…", "正在等待認證器…"),

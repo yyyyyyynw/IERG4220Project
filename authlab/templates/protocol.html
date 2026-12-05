@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% block title %}{{ t('protocol.title') }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <div>
+    <p class="eyebrow">{{ t('protocol.eyebrow') }}</p>
+    <h1>{{ t('protocol.h1') }}</h1>
+    <p class="lede">{{ t('protocol.lede') }}</p>
+  </div>
+  <span class="pill {{ 'lab' if cfg.lab_mode else 'good' }}">{{ cfg.counter_policy }}</span>
+</section>
+
+<section class="card">
+  <h2>{{ t('protocol.config') }}</h2>
+  <dl class="kv">
+    <dt>{{ t('protocol.rp_id') }}</dt>
+    <dd class="mono">{{ cfg.rp_id }}</dd>
+    <dt>{{ t('protocol.origins') }}</dt>
+    <dd class="mono">{{ cfg.origins|join(', ') }}</dd>
+    <dt>{{ t('protocol.counter_policy') }}</dt>
+    <dd class="mono">{{ cfg.counter_policy }}</dd>
+    <dt>{{ t('protocol.uv') }}</dt>
+    <dd>{{ t('protocol.uv_required') }}</dd>
+    <dt>{{ t('protocol.challenge') }}</dt>
+    <dd>{{ t('protocol.challenge_value') }}</dd>
+    <dt>{{ t('protocol.flow_ttl') }}</dt>
+    <dd>{{ cfg.flow_ttl }} s</dd>
+  </dl>
+</section>
+
+{% if selected %}
+  {% set p = selected.payload %}
+  <section class="card">
+    <div class="section-head">
+      <h2>{{ t('protocol.latest') }}</h2>
+      <span class="pill {{ 'good' if p.verdict == 'accept' else 'bad' }}">
+        {{ t('protocol.accept') if p.verdict == 'accept' else t('protocol.reject') }}
+      </span>
+    </div>
+    <dl class="kv">
+      <dt>{{ t('protocol.time') }}</dt>
+      <dd>{{ selected.row.ts|int }}</dd>
+      <dt>{{ t('protocol.user') }}</dt>
+      <dd>{{ selected.row.username or '—' }}</dd>
+      <dt>{{ t('protocol.purpose') }}</dt>
+      <dd>{{ t('protocol.purpose.' ~ p.purpose) }}</dd>
+      <dt>{{ t('protocol.kind') }}</dt>
+      <dd>{{ t('protocol.kind.' ~ p.kind) }}</dd>
+      <dt>{{ t('protocol.policy') }}</dt>
+      <dd>{{ t('protocol.policy.' ~ p.policy) }}</dd>
+      <dt>{{ t('protocol.credential') }}</dt>
+      <dd class="mono">{{ p.credential_id or '—' }}</dd>
+      {% if p.error %}
+        <dt>Error</dt>
+        <dd class="mono">{{ p.error }}</dd>
+      {% endif %}
+    </dl>
+  </section>
+
+  <div class="grid two">
+    <section class="card">
+      <h2>{{ t('protocol.client_data') }}</h2>
+      <table class="table compact">
+        <tbody>
+          <tr>
+            <th>{{ t('protocol.client_type') }}</th>
+            <td class="mono">{{ p.client.get('type') or '—' }}</td>
+          </tr>
+          <tr>
+            <th>{{ t('protocol.challenge_field') }}</th>
+            <td class="mono small">{{ (p.client.get('challenge') or '—')[:48] }}</td>
+          </tr>
+          <tr>
+            <th>{{ t('protocol.origin_field') }}</th>
+            <td class="mono">{{ p.client.get('origin') or '—' }}</td>
+          </tr>
+          <tr>
+            <th>{{ t('protocol.cross_origin') }}</th>
+            <td class="mono">{{ p.client.get('cross_origin') }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="card">
+      <h2>{{ t('protocol.auth_data') }}</h2>
+      {% if p.auth_data %}
+        <table class="table compact">
+          <tbody>
+            <tr>
+              <th>{{ t('protocol.rp_hash_field') }}</th>
+              <td class="mono small">{{ p.auth_data.rp_id_hash }}</td>
+            </tr>
+            <tr>
+              <th>{{ t('protocol.flags_field') }}</th>
+              <td class="mono small">
+                UP={{ 1 if p.auth_data.flags.up else 0 }}
+                UV={{ 1 if p.auth_data.flags.uv else 0 }}
+                BE={{ 1 if p.auth_data.flags.be else 0 }}
+                BS={{ 1 if p.auth_data.flags.bs else 0 }}
+              </td>
+            </tr>
+            <tr>
+              <th>{{ t('protocol.sign_count_field') }}</th>
+              <td class="mono">{{ p.auth_data.sign_count }}</td>
+            </tr>
+            <tr>
+              <th>{{ t('protocol.aaguid_field') }}</th>
+              <td class="mono small">{{ p.auth_data.aaguid or '—' }}</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="small muted">
+          {{ t('protocol.up') }}={{ 1 if p.auth_data.flags.up else 0 }},
+          {{ t('protocol.uv_flag') }}={{ 1 if p.auth_data.flags.uv else 0 }},
+          {{ t('protocol.be') }}={{ 1 if p.auth_data.flags.be else 0 }},
+          {{ t('protocol.bs') }}={{ 1 if p.auth_data.flags.bs else 0 }}
+        </p>
+      {% else %}
+        <p class="muted">—</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <section class="card">
+    <h2>{{ t('protocol.checks') }}</h2>
+    <table class="table compact">
+      <thead>
+        <tr>
+          <th>{{ t('protocol.check') }}</th>
+          <th>{{ t('protocol.result') }}</th>
+          <th>{{ t('protocol.expected') }}</th>
+          <th>{{ t('protocol.observed') }}</th>
+          <th>{{ t('protocol.note') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for check in p.checks %}
+          <tr>
+            <td>{{ t('protocol.check.' ~ check.id) }}</td>
+            <td><span class="check-{{ check.status }}">{{ t('protocol.' ~ check.status) }}</span></td>
+            <td class="mono small">{{ check.expected or '—' }}</td>
+            <td class="mono small">{{ check.observed or '—' }}</td>
+            <td class="small muted">
+              {% if check.note %}{{ t('protocol.policy_note_' ~ check.note) }}{% endif %}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <details>
+      <summary>{{ t('protocol.raw') }}</summary>
+      <pre class="raw mono">{{ raw_json }}</pre>
+    </details>
+  </section>
+{% else %}
+  <section class="card">
+    <h2>{{ t('protocol.latest') }}</h2>
+    <p class="muted">{{ t('protocol.no_ceremony') }}</p>
+    <p class="small muted">{{ t('protocol.no_ceremony_hint') }}</p>
+  </section>
+{% endif %}
+
+{% if entries %}
+  <section class="card">
+    <h2>{{ t('protocol.history') }}</h2>
+    <table class="table compact">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>{{ t('protocol.time') }}</th>
+          <th>{{ t('protocol.purpose') }}</th>
+          <th>{{ t('protocol.kind') }}</th>
+          <th>{{ t('protocol.policy') }}</th>
+          <th>{{ t('protocol.verdict') }}</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for entry in entries %}
+          <tr>
+            <td class="mono">{{ entry.row.id }}</td>
+            <td class="small muted">{{ entry.row.ts|int }}</td>
+            <td>{{ t('protocol.purpose.' ~ entry.payload.purpose) }}</td>
+            <td>{{ t('protocol.kind.' ~ entry.payload.kind) }}</td>
+            <td>{{ t('protocol.policy.' ~ entry.payload.policy) }}</td>
+            <td>
+              <span class="check-{{ 'pass' if entry.payload.verdict == 'accept' else 'fail' }}">
+                {{ t('protocol.accept') if entry.payload.verdict == 'accept' else t('protocol.reject') }}
+              </span>
+            </td>
+            <td><a href="{{ url_for('pages.protocol', id=entry.row.id) }}">{{ t('protocol.open') }}</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </section>
+{% endif %}
+{% endblock %}

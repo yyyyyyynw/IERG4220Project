@@ -7,7 +7,10 @@
     <h1>{{ user.username }}</h1>
     <p class="lede">{{ t('dashboard.lede') }}</p>
   </div>
-  <span class="pill good">{{ t('dashboard.session_active') }}</span>
+  <span class="head-actions">
+    <a class="btn small" href="{{ url_for('pages.protocol') }}">{{ t('protocol.open') }}</a>
+    <span class="pill good">{{ t('dashboard.session_active') }}</span>
+  </span>
 </section>
 
 {% if error %}<div class="flash error">{{ error|tr }}</div>{% endif %}

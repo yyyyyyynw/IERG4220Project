@@ -158,6 +158,21 @@ cd D:\4220
 > 平台 passkey 是 backup-eligible 的 WebAuthn 憑證，綁定 RP ID 與 origin。
 > 但「綁定」只有在 RP 真的檢查 origin 時才有意義，這是 P3/P4 的重點。
 
+#### 步驟 5.5　打開「協定檢視」（強烈建議）
+
+1. 點上方導覽的 **「協定檢視」**（或控制台右上「檢視協定」）。
+2. 指著畫面講：
+   - **RP ID hash**：`SHA-256("localhost")`，憑證綁定的 RP。
+   - **Flags**：`UP=1`（有人在場）、`UV=1`（PIN／生物辨識）、`BE/BS`（可備份／已備份）。
+   - **Origin allowlist**：`http://localhost:5010`，和簽章裡的 `clientDataJSON.origin` 比對。
+   - **Challenge**：伺服器存的 64 bytes，和簽章裡的 challenge 比對。
+   - **Signature**、**Account binding**、**Credential is new**。
+3. 登出，再用 passkey 登入一次，重新整理 `/protocol`，指出 **Signature counter** 從 `stored=1 → new=2 (monotonic)`。
+
+> 這頁不是靜態示意圖，是把剛才瀏覽器送出的 `clientDataJSON` 和
+> `authenticatorData` 解碼後，逐項顯示 RP 的檢查結果。P3/P4 的差別在
+> 這裡就是 **Origin allowlist** 那一列：strict 是 FAIL、permissive 是 PASS。
+
 #### 步驟 6：復原流程（建議用第二個帳號）
 
 先用另一個瀏覽器分頁或無痕視窗建立 `demo02`（`DemoPass!2026`），避免弄亂
