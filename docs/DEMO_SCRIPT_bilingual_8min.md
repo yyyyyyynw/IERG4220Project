@@ -2,7 +2,7 @@
 
 **Beyond TOTP · IERG 4220 · total 8:00**
 
-> 每一頁對應 `demo/AuthLab_Demo_8min.pptx`／`AuthLab_Demo_8min_en.pptx`。
+> 每一頁對應 `demo/decks/short-zh.pptx`／`demo/decks/short-en.pptx`。
 > 左邊中文、右邊英文；操作、講稿、備註分開。
 
 ## Slide 1 — Title / 標題（0:00–0:15）

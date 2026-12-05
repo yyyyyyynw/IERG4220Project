@@ -17,11 +17,38 @@ The project combines protocol analysis with a reproducible browser lab. It does
 **not** contain fabricated human-subject data: the automated measurements are
 real, and the human study is shipped as a ready-to-run protocol.
 
+## Start here（從這裡開始）
+
+| I want to… / 我想… | Go to / 看這裡 |
+| --- | --- |
+| Understand the project in 8 minutes | `demo/decks/short-zh.pptx` or `short-en.pptx` |
+| Read the 8-minute bilingual script | `docs/DEMO_SCRIPT_bilingual_8min.pdf` |
+| See the full 22-slide demo | `demo/decks/full-zh.pptx` or `full-en.pptx` |
+| Run the website | `start_demo.bat` → `http://localhost:5010` |
+| Inspect the WebAuthn checks | `/protocol` and `docs/TECHNICAL_DEMO.md` |
+| Read the report | `docs/REPORT.md`, `docs/SUMMARY_zh.md` |
+| Run the experiments | `experiments/run_experiments.py` |
+| Deploy the demo | `docs/DEPLOYMENT.md` |
+| Browse all documents | `docs/README.md` |
+| Read the application code | `authlab/` |
+
 ---
 
 ## Quick start
 
-Requirements: Python 3.11+, Google Chrome, macOS/Linux. Node is not required.
+Requirements: Python 3.11+ and Google Chrome. Node is not required.
+
+**Windows (this machine):**
+
+```powershell
+cd D:\4220
+.\start_demo.bat
+# open http://localhost:5010
+```
+
+Use `.\start_demo.bat clean` for a fresh demo database.
+
+**macOS / Linux:**
 
 ```bash
 python3 -m pip install -r requirements.txt
@@ -83,21 +110,21 @@ environment variables, and the production checklist.
 The supervisor demo package is in [`demo/`](demo/), in English and Traditional
 Chinese:
 
-- `demo/AuthLab_Demo_en.pptx` / `.pdf` — English 22-slide 16:9 deck with
+- `demo/decks/full-en.pptx` / `.pdf` — English 22-slide 16:9 deck with
   speaker notes.
-- `demo/AuthLab_Demo.pptx` / `.pdf` — Traditional Chinese version.
-- `demo/AuthLab_Demo_8min_en.pptx` / `.pdf` and
-  `demo/AuthLab_Demo_8min.pptx` / `.pdf` — 13-slide, 8-minute short versions.
-- `demo/screenshots/`, `demo/screenshots_en/` — screenshots of every demo step
-  in both UI languages, captured with a real browser and a CDP virtual
+- `demo/decks/full-zh.pptx` / `.pdf` — Traditional Chinese version.
+- `demo/decks/short-en.pptx` / `.pdf` and
+  `demo/decks/short-zh.pptx` / `.pdf` — 13-slide, 8-minute short versions.
+- `demo/screenshots/zh/`, `demo/screenshots/en/` — screenshots of every demo
+  step in both UI languages, captured with a real browser and a CDP virtual
   authenticator.
 - `docs/DEMO_SCRIPT_en.md` / `.docx` / `.pdf` — English page-by-page script.
 - `docs/DEMO_SCRIPT_zh.md` / `.docx` / `.pdf` — Traditional Chinese script.
 - `docs/DEMO_SCRIPT_bilingual_8min.md` / `.docx` / `.pdf` — side-by-side
   Chinese/English script for the 8-minute deck.
-- `demo/capture_screenshots.py`, `demo/build_deck.py`,
-  `demo/build_deck_en.py`, `demo/build_deck_8min.py`,
-  `demo/build_bilingual_script.py`, `demo/build_script_docx.py` — regenerate
+- `demo/tools/capture_screenshots.py`, `demo/tools/build_deck.py`,
+  `demo/tools/build_deck_en.py`, `demo/tools/build_deck_8min.py`,
+  `demo/tools/build_bilingual_script.py`, `demo/tools/build_script_docx.py` — regenerate
   the assets.
 
 ### Interface language
@@ -205,6 +232,7 @@ experiments/
   analyze.py              Wilson CIs, latency stats, KLM, figures
   results/                generated results (checked in for this submission)
 docs/
+  README.md               documentation map
   REPORT.md               main report (English, with Chinese summary)
   SUMMARY_zh.md           Traditional Chinese executive summary
   INTERIM_REPORT.md       interim report for course submission
@@ -232,23 +260,24 @@ tests/
   test_protocol_inspector.py  decoded messages and verifier decision table
   test_app.py             /healthz and /protocol routes
 demo/
-  AuthLab_Demo.pptx       22-slide Chinese demo deck with speaker notes
-  AuthLab_Demo_en.pptx    22-slide English demo deck with speaker notes
-  AuthLab_Demo_8min.pptx  13-slide Chinese 8-minute deck
-  AuthLab_Demo_8min_en.pptx  13-slide English 8-minute deck
-  AuthLab_Demo.pdf        rendered Chinese deck
-  AuthLab_Demo_en.pdf     rendered English deck
-  AuthLab_Demo_8min.pdf   rendered Chinese 8-minute deck
-  AuthLab_Demo_8min_en.pdf  rendered English 8-minute deck
-  screenshots/            captured demo steps (Chinese UI) + crops
-  screenshots_en/         captured demo steps (English UI) + crops
-  terminal_p3p4.png       rendered strict/permissive output
-  capture_screenshots.py  Playwright capture with a disposable database
-  build_deck.py           Chinese deck generator
-  build_deck_en.py        English deck generator
-  build_deck_8min.py      8-minute deck generator (both languages)
-  build_script_docx.py    script DOCX generator
-  build_bilingual_script.py  bilingual script generator
+  decks/
+    full-zh.pptx/.pdf     22-slide Chinese demo deck
+    full-en.pptx/.pdf     22-slide English demo deck
+    short-zh.pptx/.pdf    13-slide Chinese 8-minute deck
+    short-en.pptx/.pdf    13-slide English 8-minute deck
+  screenshots/
+    zh/                   captured demo steps (Chinese UI)
+    en/                   captured demo steps (English UI)
+  assets/
+    terminal_p3p4.png
+  tools/
+    capture_screenshots.py  Playwright capture with a disposable database
+    build_deck.py           full Chinese deck generator
+    build_deck_en.py        full English deck generator
+    build_deck_8min.py      8-minute deck generator (both languages)
+    build_script_docx.py    script DOCX generator
+    build_bilingual_script.py  bilingual script generator
+  README.md
 Dockerfile                production image (gunicorn, non-root, one writer)
 render.yaml               Render blueprint with the /healthz probe
 wsgi.py                   WSGI entry point for container deployments

@@ -1,4 +1,4 @@
-# AuthLab Demo 講稿（搭配 `demo/AuthLab_Demo.pptx`）
+# AuthLab Demo 講稿（搭配 `demo/decks/full-zh.pptx`）
 
 **長度：** 約 14 分鐘（22 頁；可依時間壓縮到 8 分鐘）  
 **場合：** IERG 4220 project demo  
@@ -29,7 +29,7 @@ cd D:\4220
 2. `experiments/results/summary.md`
 3. `figures/phishing.png`
 4. `docs/INTERIM_REPORT.pdf`
-5. `demo/AuthLab_Demo.pptx`（這份簡報）
+5. `demo/decks/full-zh.pptx`（這份簡報）
 
 ### 0.3 先建好兩個帳號（建議）
 
@@ -503,8 +503,8 @@ cd D:\4220
 .\.venv\Scripts\python.exe -m pytest -q
 
 # 重新產生截圖與簡報
-.\.venv\Scripts\python.exe demo\capture_screenshots.py
-.\.venv\Scripts\python.exe demo\build_deck.py
+.\.venv\Scripts\python.exe demo\tools\capture_screenshots.py
+.\.venv\Scripts\python.exe demo\tools\build_deck.py
 ```
 
 ---

@@ -25,10 +25,10 @@ demo/rendered/
 demo/rendered_en/
 demo/rendered_8min/
 demo/rendered_8min_en/
-demo/screenshots/crops/
-demo/screenshots_en/crops/
-demo/screenshots/crops_8min/
-demo/screenshots_en/crops_8min/
+demo/screenshots/zh/crops/
+demo/screenshots/en/crops/
+demo/screenshots/zh/crops_8min/
+demo/screenshots/en/crops_8min/
 
 # OS and editor noise
 .DS_Store

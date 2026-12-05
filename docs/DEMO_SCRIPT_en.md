@@ -5,7 +5,7 @@
 **Topic:** Beyond TOTP — phishing resistance and account recovery in synced
 passkeys and hardware security keys
 
-> This script matches `demo/AuthLab_Demo_en.pptx` page by page. Each slide has
+> This script matches `demo/decks/full-en.pptx` page by page. Each slide has
 > an action, a talk track, and a speaker note. Read section 0 before you go on
 > stage; section 2 is the three-minute fallback.
 
@@ -29,7 +29,7 @@ cd D:\4220
 2. `experiments/results/summary.md`
 3. `figures/phishing.png`
 4. `docs/INTERIM_REPORT.pdf`
-5. `demo/AuthLab_Demo_en.pptx` (this deck)
+5. `demo/decks/full-en.pptx` (this deck)
 
 ### 0.3 Create two demo accounts (recommended)
 
@@ -502,9 +502,9 @@ cd D:\4220
 .\.venv\Scripts\python.exe -m pytest -q
 
 # Regenerate the English deck and script
-.\.venv\Scripts\python.exe demo\capture_screenshots.py --lang en --skip-demo
-.\.venv\Scripts\python.exe demo\build_deck_en.py
-.\.venv\Scripts\python.exe demo\build_script_docx.py docs\DEMO_SCRIPT_en.md docs\DEMO_SCRIPT_en.docx
+.\.venv\Scripts\python.exe demo\tools\capture_screenshots.py --lang en --skip-demo
+.\.venv\Scripts\python.exe demo\tools\build_deck_en.py
+.\.venv\Scripts\python.exe demo\tools\build_script_docx.py docs\DEMO_SCRIPT_en.md docs\DEMO_SCRIPT_en.docx
 ```
 
 ---
