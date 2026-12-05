@@ -364,7 +364,9 @@ $env:AUTHLAB_DB="D:\4220\demo.sqlite3"
 - [ ] 這份 `docs/DEMO_RUNBOOK_windows_zh.md`
 - [ ] `demo/AuthLab_Demo.pptx`（22 頁，含講者備忘稿）
 - [ ] `demo/AuthLab_Demo.pdf`（備援）
+- [ ] `demo/AuthLab_Demo_en.pptx`／`.pdf`（英文版）
 - [ ] `docs/DEMO_SCRIPT_zh.docx`／`.pdf`（逐頁講稿）
+- [ ] `docs/DEMO_SCRIPT_en.docx`／`.pdf`（英文講稿）
 - [ ] `docs/INTERIM_REPORT.pdf`
 - [ ] `docs/PROJECT_GUIDE_zh.pdf`
 - [ ] `experiments/results/summary.md`

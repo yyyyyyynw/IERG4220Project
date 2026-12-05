@@ -250,10 +250,10 @@ def box(slide, x, y, w, h, title, subtitle="", color=ACCENT):
 
 
 def standard_slide(prs, n, eyebrow, title, subtitle, image, bullets, notes,
-                   image_w=7.5, image_h=5.05):
+                   image_w=7.5, image_h=5.05, size=14.5):
     slide = new_slide(prs)
     add_header(slide, eyebrow, title, subtitle)
-    add_bullets(slide, 0.72, 1.95, 3.95, 4.9, bullets, size=14.5,
+    add_bullets(slide, 0.72, 1.95, 3.95, 4.9, bullets, size=size,
                 space_after=12)
     add_picture(slide, image, 5.0, 1.7, image_w, image_h)
     add_footer(slide, n)
@@ -316,7 +316,7 @@ def slide_title(prs):
 
 
 def slide_problem(prs):
-    image = crop("01_index.png", (0, 100, 1440, 930))
+    image = crop("01_index.png", (0, 100, 1440, 830))
     standard_slide(
         prs, 2, "The problem", "登入只是帳號的一部分",
         "三個問題：即時釣魚、重放、裝置遺失後的復原",
@@ -374,7 +374,7 @@ def slide_architecture(prs):
         "evil.app.lvh.me:5011\nrelay + lookalike origin", color=RED)
     add_arrow(slide, 4.12, 2.75, 4.88, 2.75, color=ACCENT)
     add_arrow(slide, 8.42, 2.75, 9.15, 2.75, color=RED)
-    textbox(slide, 4.05, 2.35, 1.0, 0.3, "WebAuthn", size=10, color=ACCENT,
+    textbox(slide, 3.8, 2.35, 1.5, 0.3, "WebAuthn", size=10, color=ACCENT,
             align=PP_ALIGN.CENTER)
     textbox(slide, 8.35, 2.35, 1.0, 0.3, "relay", size=10, color=RED,
             align=PP_ALIGN.CENTER)

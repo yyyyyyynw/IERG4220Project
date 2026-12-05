@@ -22,7 +22,9 @@ experiments/results/*.local.*
 
 # Generated demo build artifacts
 demo/rendered/
+demo/rendered_en/
 demo/screenshots/crops/
+demo/screenshots_en/crops/
 
 # OS and editor noise
 .DS_Store

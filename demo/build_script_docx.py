@@ -5,6 +5,7 @@
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 from docx import Document
@@ -14,8 +15,8 @@ from docx.oxml.ns import qn
 from docx.shared import Cm, Pt, RGBColor
 
 ROOT = Path(__file__).resolve().parents[1]
-SRC = ROOT / "docs" / "DEMO_SCRIPT_zh.md"
-OUT = ROOT / "docs" / "DEMO_SCRIPT_zh.docx"
+SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "docs" / "DEMO_SCRIPT_zh.md"
+OUT = Path(sys.argv[2]) if len(sys.argv) > 2 else ROOT / "docs" / "DEMO_SCRIPT_zh.docx"
 
 FONT = "Microsoft JhengHei"
 MONO = "Consolas"

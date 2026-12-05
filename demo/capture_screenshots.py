@@ -33,7 +33,18 @@ from authlab.security import totp_at
 
 BASE = "http://localhost:5010"
 HERE = Path(__file__).resolve().parent
-SHOTS = HERE / "screenshots"
+
+
+def cli_value(flag: str, default: str) -> str:
+    if flag in sys.argv:
+        index = sys.argv.index(flag)
+        if index + 1 < len(sys.argv):
+            return sys.argv[index + 1]
+    return default
+
+
+LANG = cli_value("--lang", "zh-Hant")
+SHOTS = HERE / ("screenshots_en" if LANG.lower().startswith("en") else "screenshots")
 DB = HERE / "screenshots.sqlite3"
 
 PASSWORD = "DemoPass!2026"
@@ -151,7 +162,7 @@ def main() -> int:
             page = context.new_page()
             add_virtual_authenticator(context, page)
 
-            page.goto(BASE + "/language/zh-Hant?next=/", wait_until="load")
+            page.goto(BASE + f"/language/{LANG}?next=/", wait_until="load")
             shot(page, "01_index.png", full=True)
 
             page.goto(BASE + "/register", wait_until="load")
@@ -173,7 +184,7 @@ def main() -> int:
             shot(page, "05_webauthn_card.png",
                  locator=page.locator("#webauthn-card"))
 
-            page.click("text=前往控制台")
+            page.locator("a.btn[href='/dashboard']").first.click()
             page.wait_for_url("**/dashboard")
             shot(page, "06_dashboard_registration.png", full=True)
 
