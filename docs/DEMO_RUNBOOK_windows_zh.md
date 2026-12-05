@@ -365,8 +365,11 @@ $env:AUTHLAB_DB="D:\4220\demo.sqlite3"
 - [ ] `demo/AuthLab_Demo.pptx`（22 頁，含講者備忘稿）
 - [ ] `demo/AuthLab_Demo.pdf`（備援）
 - [ ] `demo/AuthLab_Demo_en.pptx`／`.pdf`（英文版）
+- [ ] `demo/AuthLab_Demo_8min.pptx`／`.pdf`（中文 8 分鐘短版）
+- [ ] `demo/AuthLab_Demo_8min_en.pptx`／`.pdf`（英文 8 分鐘短版）
 - [ ] `docs/DEMO_SCRIPT_zh.docx`／`.pdf`（逐頁講稿）
 - [ ] `docs/DEMO_SCRIPT_en.docx`／`.pdf`（英文講稿）
+- [ ] `docs/DEMO_SCRIPT_bilingual_8min.docx`／`.pdf`（中英對照）
 - [ ] `docs/INTERIM_REPORT.pdf`
 - [ ] `docs/PROJECT_GUIDE_zh.pdf`
 - [ ] `experiments/results/summary.md`

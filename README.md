@@ -86,13 +86,19 @@ Chinese:
 - `demo/AuthLab_Demo_en.pptx` / `.pdf` — English 22-slide 16:9 deck with
   speaker notes.
 - `demo/AuthLab_Demo.pptx` / `.pdf` — Traditional Chinese version.
+- `demo/AuthLab_Demo_8min_en.pptx` / `.pdf` and
+  `demo/AuthLab_Demo_8min.pptx` / `.pdf` — 13-slide, 8-minute short versions.
 - `demo/screenshots/`, `demo/screenshots_en/` — screenshots of every demo step
   in both UI languages, captured with a real browser and a CDP virtual
   authenticator.
 - `docs/DEMO_SCRIPT_en.md` / `.docx` / `.pdf` — English page-by-page script.
 - `docs/DEMO_SCRIPT_zh.md` / `.docx` / `.pdf` — Traditional Chinese script.
+- `docs/DEMO_SCRIPT_bilingual_8min.md` / `.docx` / `.pdf` — side-by-side
+  Chinese/English script for the 8-minute deck.
 - `demo/capture_screenshots.py`, `demo/build_deck.py`,
-  `demo/build_deck_en.py`, `demo/build_script_docx.py` — regenerate the assets.
+  `demo/build_deck_en.py`, `demo/build_deck_8min.py`,
+  `demo/build_bilingual_script.py`, `demo/build_script_docx.py` — regenerate
+  the assets.
 
 ### Interface language
 
@@ -216,6 +222,7 @@ docs/
   DEMO_RUNBOOK_windows_zh.md  Windows demo runbook
   DEMO_SCRIPT_zh.md/.docx/.pdf  page-by-page Chinese demo script
   DEMO_SCRIPT_en.md/.docx/.pdf  page-by-page English demo script
+  DEMO_SCRIPT_bilingual_8min.md/.docx/.pdf  Chinese/English 8-minute script
 survey/
   study_protocol.md       human-subject protocol (not executed)
   questionnaire.md        SUS, NASA-TLX, trust, preference items
@@ -227,15 +234,21 @@ tests/
 demo/
   AuthLab_Demo.pptx       22-slide Chinese demo deck with speaker notes
   AuthLab_Demo_en.pptx    22-slide English demo deck with speaker notes
+  AuthLab_Demo_8min.pptx  13-slide Chinese 8-minute deck
+  AuthLab_Demo_8min_en.pptx  13-slide English 8-minute deck
   AuthLab_Demo.pdf        rendered Chinese deck
   AuthLab_Demo_en.pdf     rendered English deck
+  AuthLab_Demo_8min.pdf   rendered Chinese 8-minute deck
+  AuthLab_Demo_8min_en.pdf  rendered English 8-minute deck
   screenshots/            captured demo steps (Chinese UI) + crops
   screenshots_en/         captured demo steps (English UI) + crops
   terminal_p3p4.png       rendered strict/permissive output
   capture_screenshots.py  Playwright capture with a disposable database
   build_deck.py           Chinese deck generator
   build_deck_en.py        English deck generator
+  build_deck_8min.py      8-minute deck generator (both languages)
   build_script_docx.py    script DOCX generator
+  build_bilingual_script.py  bilingual script generator
 Dockerfile                production image (gunicorn, non-root, one writer)
 render.yaml               Render blueprint with the /healthz probe
 wsgi.py                   WSGI entry point for container deployments
