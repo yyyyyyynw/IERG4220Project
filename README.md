@@ -78,6 +78,19 @@ docker run --rm -p 8000:8000 \
 See [`docs/DEPLOYMENT.md`](docs/DEPLOYMENT.md) for Render, Docker/VM, Fly.io,
 environment variables, and the production checklist.
 
+### Demo deck and script
+
+The supervisor demo package is in [`demo/`](demo/):
+
+- `demo/AuthLab_Demo.pptx` — 22-slide 16:9 deck, every slide has speaker notes.
+- `demo/AuthLab_Demo.pdf` — rendered deck.
+- `demo/screenshots/` — screenshots of every demo step, captured from a real
+  browser with a CDP virtual authenticator.
+- `docs/DEMO_SCRIPT_zh.md`, `docs/DEMO_SCRIPT_zh.docx`,
+  `docs/DEMO_SCRIPT_zh.pdf` — page-by-page Traditional Chinese script.
+- `demo/capture_screenshots.py`, `demo/build_deck.py`,
+  `demo/build_script_docx.py` — regenerate the assets.
+
 ### Interface language
 
 The UI supports English and Traditional Chinese (繁體中文). Use the
@@ -198,6 +211,7 @@ docs/
   DEPLOYMENT.md           Docker / Render / Fly.io deployment guide
   TECHNICAL_DEMO.md       concrete protocol walkthrough for the supervisor demo
   DEMO_RUNBOOK_windows_zh.md  Windows demo runbook
+  DEMO_SCRIPT_zh.md/.docx/.pdf  page-by-page demo script
 survey/
   study_protocol.md       human-subject protocol (not executed)
   questionnaire.md        SUS, NASA-TLX, trust, preference items
@@ -206,6 +220,14 @@ tests/
   test_security.py        TOTP window/replay, counter policy, password policy
   test_protocol_inspector.py  decoded messages and verifier decision table
   test_app.py             /healthz and /protocol routes
+demo/
+  AuthLab_Demo.pptx       22-slide demo deck with speaker notes
+  AuthLab_Demo.pdf        rendered deck
+  screenshots/            captured demo steps + crops
+  terminal_p3p4.png       rendered strict/permissive output
+  capture_screenshots.py  Playwright capture with a disposable database
+  build_deck.py           deck generator
+  build_script_docx.py    script DOCX generator
 Dockerfile                production image (gunicorn, non-root, one writer)
 render.yaml               Render blueprint with the /healthz probe
 wsgi.py                   WSGI entry point for container deployments

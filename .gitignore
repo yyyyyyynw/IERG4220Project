@@ -20,6 +20,10 @@ survey/results/
 experiments/results/*.local.*
 *.log
 
+# Generated demo build artifacts
+demo/rendered/
+demo/screenshots/crops/
+
 # OS and editor noise
 .DS_Store
 .idea/

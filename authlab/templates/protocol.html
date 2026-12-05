@@ -30,7 +30,7 @@
 
 {% if selected %}
   {% set p = selected.payload %}
-  <section class="card">
+  <section class="card" id="latest-ceremony">
     <div class="section-head">
       <h2>{{ t('protocol.latest') }}</h2>
       <span class="pill {{ 'good' if p.verdict == 'accept' else 'bad' }}">
@@ -57,7 +57,7 @@
     </dl>
   </section>
 
-  <div class="grid two">
+  <div class="grid two" id="decoded-data">
     <section class="card">
       <h2>{{ t('protocol.client_data') }}</h2>
       <table class="table compact">
@@ -122,8 +122,9 @@
     </section>
   </div>
 
-  <section class="card">
+  <section class="card" id="decision-table">
     <h2>{{ t('protocol.checks') }}</h2>
+    {% set has_notes = p.checks | selectattr('note') | list %}
     <table class="table compact">
       <thead>
         <tr>
@@ -131,7 +132,7 @@
           <th>{{ t('protocol.result') }}</th>
           <th>{{ t('protocol.expected') }}</th>
           <th>{{ t('protocol.observed') }}</th>
-          <th>{{ t('protocol.note') }}</th>
+          {% if has_notes %}<th>{{ t('protocol.note') }}</th>{% endif %}
         </tr>
       </thead>
       <tbody>
@@ -141,9 +142,11 @@
             <td><span class="check-{{ check.status }}">{{ t('protocol.' ~ check.status) }}</span></td>
             <td class="mono small">{{ check.expected or '—' }}</td>
             <td class="mono small">{{ check.observed or '—' }}</td>
+            {% if has_notes %}
             <td class="small muted">
               {% if check.note %}{{ t('protocol.policy_note_' ~ check.note) }}{% endif %}
             </td>
+            {% endif %}
           </tr>
         {% endfor %}
       </tbody>
@@ -165,7 +168,7 @@
 {% endif %}
 
 {% if entries %}
-  <section class="card">
+  <section class="card" id="history">
     <h2>{{ t('protocol.history') }}</h2>
     <table class="table compact">
       <thead>
