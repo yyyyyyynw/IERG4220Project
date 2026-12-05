@@ -548,8 +548,12 @@ _STRINGS: dict[str, tuple[str, str]] = {
     ),
     "protocol.check.counter": ("Signature counter", "簽章計數器"),
     "protocol.check.credential_new": ("Credential is new", "憑證是新的"),
-    "protocol.kind.passkey": ("platform / synced passkey", "平台／同步通行金鑰"),
-    "protocol.kind.hardware": ("roaming / hardware key", "漫遊／硬體金鑰"),
+    "protocol.kind.passkey": (
+        "passkey path (platform)", "通行金鑰路徑（平台）"
+    ),
+    "protocol.kind.hardware": (
+        "hardware-key path (roaming)", "硬體金鑰路徑（漫遊）"
+    ),
     "protocol.purpose.register": ("registration", "註冊"),
     "protocol.purpose.authenticate": ("authentication", "登入"),
     "protocol.policy.strict": ("strict", "嚴格"),
