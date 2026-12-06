@@ -22,7 +22,8 @@ real, and the human study is shipped as a ready-to-run protocol.
 | I want to… / 我想… | Go to / 看這裡 |
 | --- | --- |
 | Understand the project in 8 minutes | `demo/decks/short-zh.pptx` or `short-en.pptx` |
-| Read the 8-minute bilingual script | `docs/DEMO_SCRIPT_bilingual_8min.pdf` |
+| Read the detailed 8-minute script (zero background) | `docs/DEMO_SCRIPT_bilingual_8min_detailed.pdf` |
+| Use the one-page-per-slide cheat sheet | `docs/DEMO_SCRIPT_bilingual_8min.pdf` |
 | See the full 22-slide demo | `demo/decks/full-zh.pptx` or `full-en.pptx` |
 | Run the website | `start_demo.bat` → `http://localhost:5010` |
 | Inspect the WebAuthn checks | `/protocol` and `docs/TECHNICAL_DEMO.md` |
@@ -251,6 +252,7 @@ docs/
   DEMO_SCRIPT_zh.md/.docx/.pdf  page-by-page Chinese demo script
   DEMO_SCRIPT_en.md/.docx/.pdf  page-by-page English demo script
   DEMO_SCRIPT_bilingual_8min.md/.docx/.pdf  Chinese/English 8-minute script
+  DEMO_SCRIPT_bilingual_8min_detailed.md/.docx/.pdf  zero-background detailed script
 survey/
   study_protocol.md       human-subject protocol (not executed)
   questionnaire.md        SUS, NASA-TLX, trust, preference items

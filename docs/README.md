@@ -50,7 +50,8 @@ The decks live outside this folder: see [`../demo/README.md`](../demo/README.md)
 | --- | --- |
 | [`DEMO_SCRIPT_zh.md`](DEMO_SCRIPT_zh.md), `.docx`, `.pdf` | Traditional Chinese, full 22-slide script |
 | [`DEMO_SCRIPT_en.md`](DEMO_SCRIPT_en.md), `.docx`, `.pdf` | English, full 22-slide script |
-| [`DEMO_SCRIPT_bilingual_8min.md`](DEMO_SCRIPT_bilingual_8min.md), `.docx`, `.pdf` | Chinese/English side-by-side, 13-slide 8-minute script |
+| [`DEMO_SCRIPT_bilingual_8min_detailed.md`](DEMO_SCRIPT_bilingual_8min_detailed.md), `.docx`, `.pdf` | **Zero-background detailed version**: explains TOTP, passkey, hardware key, P/R/S IDs, and what to say on every slide |
+| [`DEMO_SCRIPT_bilingual_8min.md`](DEMO_SCRIPT_bilingual_8min.md), `.docx`, `.pdf` | One-page-per-slide on-stage cheat sheet |
 
 ## Figures
 

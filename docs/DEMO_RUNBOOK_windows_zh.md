@@ -370,6 +370,7 @@ $env:AUTHLAB_DB="D:\4220\demo.sqlite3"
 - [ ] `docs/DEMO_SCRIPT_zh.docx`／`.pdf`（逐頁講稿）
 - [ ] `docs/DEMO_SCRIPT_en.docx`／`.pdf`（英文講稿）
 - [ ] `docs/DEMO_SCRIPT_bilingual_8min.docx`／`.pdf`（中英對照）
+- [ ] `docs/DEMO_SCRIPT_bilingual_8min_detailed.docx`／`.pdf`（零基礎詳細版）
 - [ ] `docs/INTERIM_REPORT.pdf`
 - [ ] `docs/PROJECT_GUIDE_zh.pdf`
 - [ ] `experiments/results/summary.md`

@@ -19,7 +19,8 @@ to each `.pptx` with the same name.
 
 | Script | Language | File |
 | --- | --- | --- |
-| 8-minute script, side-by-side | 中文 + English | `../docs/DEMO_SCRIPT_bilingual_8min.pdf` |
+| **Zero-background detailed script** | 中文 + English | `../docs/DEMO_SCRIPT_bilingual_8min_detailed.pdf` |
+| 8-minute on-stage cheat sheet | 中文 + English | `../docs/DEMO_SCRIPT_bilingual_8min.pdf` |
 | Full script | 繁體中文 | `../docs/DEMO_SCRIPT_zh.pdf` |
 | Full script | English | `../docs/DEMO_SCRIPT_en.pdf` |
 
