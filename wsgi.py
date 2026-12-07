@@ -7,4 +7,4 @@ serialised inside the process while threads handle concurrent requests.
 """
 from authlab import create_app
 
-app = create_app()
+app=create_app()

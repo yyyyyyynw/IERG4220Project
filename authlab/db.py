@@ -3,9 +3,9 @@ from __future__ import annotations
 
 import sqlite3
 
-from flask import current_app, g
+from flask import current_app,g
 
-SCHEMA = """
+SCHEMA="""
 PRAGMA foreign_keys = ON;
 
 CREATE TABLE IF NOT EXISTS users (
@@ -116,17 +116,17 @@ CREATE INDEX IF NOT EXISTS idx_ceremonies_user ON ceremonies(user_id);
 """
 
 
-def connect(path: str) -> sqlite3.Connection:
-    conn = sqlite3.connect(path, timeout=15)
-    conn.row_factory = sqlite3.Row
+def connect(path:str)->sqlite3.Connection:
+    conn=sqlite3.connect(path,timeout=15)
+    conn.row_factory=sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     conn.execute("PRAGMA journal_mode = WAL")
     conn.execute("PRAGMA busy_timeout = 15000")
     return conn
 
 
-def init_db(path: str) -> None:
-    conn = connect(path)
+def init_db(path:str)->None:
+    conn=connect(path)
     try:
         conn.executescript(SCHEMA)
         conn.commit()
@@ -134,35 +134,35 @@ def init_db(path: str) -> None:
         conn.close()
 
 
-def get_db() -> sqlite3.Connection:
+def get_db()->sqlite3.Connection:
     if "db" not in g:
-        g.db = connect(current_app.config["DB_PATH"])
+        g.db=connect(current_app.config["DB_PATH"])
     return g.db
 
 
-def close_db(_exc=None) -> None:
-    db = g.pop("db", None)
+def close_db(_exc=None)->None:
+    db=g.pop("db",None)
     if db is not None:
         db.close()
 
 
-def query_one(sql: str, params: tuple = ()):
-    return get_db().execute(sql, params).fetchone()
+def query_one(sql:str,params:tuple=()):
+    return get_db().execute(sql,params).fetchone()
 
 
-def query_all(sql: str, params: tuple = ()):
-    return get_db().execute(sql, params).fetchall()
+def query_all(sql:str,params:tuple=()):
+    return get_db().execute(sql,params).fetchall()
 
 
-def execute(sql: str, params: tuple = ()):
-    db = get_db()
-    cur = db.execute(sql, params)
+def execute(sql:str,params:tuple=()):
+    db=get_db()
+    cur=db.execute(sql,params)
     db.commit()
     return cur
 
 
-def execute_many(sql: str, rows):
-    db = get_db()
-    cur = db.executemany(sql, rows)
+def execute_many(sql:str,rows):
+    db=get_db()
+    cur=db.executemany(sql,rows)
     db.commit()
     return cur

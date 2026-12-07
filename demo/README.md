@@ -11,6 +11,7 @@ full set of screenshots and the generator scripts are below.
 | 8 minutes | English | `decks/short-en.pptx` |
 | 14 minutes | 繁體中文 | `decks/full-zh.pptx` |
 | 14 minutes | English | `decks/full-en.pptx` |
+| Process-in-slides, no live demo | English | `decks/process-en.pptx` |
 
 Every deck is 16:9 and has speaker notes on every slide. PDF versions sit next
 to each `.pptx` with the same name.
@@ -35,6 +36,7 @@ demo/
     full-en.pptx / .pdf    22-slide English deck
     short-zh.pptx / .pdf   13-slide Chinese 8-minute deck
     short-en.pptx / .pdf   13-slide English 8-minute deck
+    process-en.pptx / .pdf 15-slide process deck, no live demo
   screenshots/
     zh/                    screenshots of the Chinese UI
     en/                    screenshots of the English UI

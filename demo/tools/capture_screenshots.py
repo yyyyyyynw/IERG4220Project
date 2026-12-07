@@ -131,9 +131,11 @@ def make_terminal_image(output: str, target: Path) -> None:
 
 
 def main() -> int:
-    if shutil.which("chrome") is None and not Path(
-        r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-    ).exists():
+    if not (
+        shutil.which("chrome")
+        or Path(r"C:\Program Files\Google\Chrome\Application\chrome.exe").exists()
+        or Path("/Applications/Google Chrome.app").exists()
+    ):
         print("Chrome not found", file=sys.stderr)
         return 1
 

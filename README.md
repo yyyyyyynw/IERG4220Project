@@ -22,6 +22,7 @@ real, and the human study is shipped as a ready-to-run protocol.
 | I want to… / 我想… | Go to / 看這裡 |
 | --- | --- |
 | Understand the project in 8 minutes | `demo/decks/short-zh.pptx` or `short-en.pptx` |
+| See the current Group 24 process deck (no live demo) | `demo/decks/process-en.pptx` |
 | Read the detailed 8-minute script (zero background) | `docs/DEMO_SCRIPT_bilingual_8min_detailed.pdf` |
 | Use the one-page-per-slide cheat sheet | `docs/DEMO_SCRIPT_bilingual_8min.pdf` |
 | See the full 22-slide demo | `demo/decks/full-zh.pptx` or `full-en.pptx` |
@@ -32,6 +33,21 @@ real, and the human study is shipped as a ready-to-run protocol.
 | Deploy the demo | `docs/DEPLOYMENT.md` |
 | Browse all documents | `docs/README.md` |
 | Read the application code | `authlab/` |
+
+---
+
+## Code style
+
+The AuthLab website uses the compact style from `fyp-v2`:
+
+- operators have no surrounding spaces: `x=1`, `a+b=c`, `if new>stored:`;
+- no spaces after commas or colons: `def verify(origin,expected):`;
+- blank lines separate functions and branches;
+- strings, docstrings, comments, and HTML text keep normal spacing;
+- CSS uses compact one-line rules; JS uses compact control flow.
+
+This is a course-style choice, not a formatter default. The test suite and the
+browser flow are unchanged.
 
 ---
 
