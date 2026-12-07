@@ -23,6 +23,7 @@ real, and the human study is shipped as a ready-to-run protocol.
 | --- | --- |
 | Understand the project in 8 minutes | `demo/decks/short-zh.pptx` or `short-en.pptx` |
 | See the current Group 24 process deck (no live demo) | `demo/decks/process-en.pptx` |
+| See how the experiments produce data | `docs/EXPERIMENT_WALKTHROUGH.md` |
 | Read the detailed 8-minute script (zero background) | `docs/DEMO_SCRIPT_bilingual_8min_detailed.pdf` |
 | Use the one-page-per-slide cheat sheet | `docs/DEMO_SCRIPT_bilingual_8min.pdf` |
 | See the full 22-slide demo | `demo/decks/full-zh.pptx` or `full-en.pptx` |

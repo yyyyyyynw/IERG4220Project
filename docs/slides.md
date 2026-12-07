@@ -309,7 +309,7 @@ The login screen is backed by an inspectable decision table (`/protocol`):
 .\.venv\Scripts\python.exe experiments\demo_p3p4.py
 
 # deterministic checks without a browser
-.\.venv\Scripts\python.exe -m pytest -q   # 14 passed
+.\.venv\Scripts\python.exe -m pytest -q   # 15 passed
 
 # public demo: https://<service>.onrender.com/healthz
 ```

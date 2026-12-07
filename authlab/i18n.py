@@ -32,6 +32,7 @@ _STRINGS:dict[str,tuple[str,str]]={
     "nav.signout":("Sign out","登出"),
     "nav.signin":("Sign in","登入"),
     "nav.create_account":("Create account","建立帳號"),
+    "nav.cheatsheet":("Cheatsheet","備忘"),
     "footer.note":(
         "AuthLab — controlled WebAuthn/TOTP testbed. Research and teaching use only.",
         "AuthLab — 受控的 WebAuthn/TOTP 測試平台，僅供研究與教學使用。",
@@ -214,7 +215,7 @@ _STRINGS:dict[str,tuple[str,str]]={
     "table.counter":("Counter","計數器"),
     "table.last_used":("Last used","上次使用"),
     "table.never":("never","從未"),
-    "dashboard.revoke":("revoke","撤銷"),
+    "dashboard.revoke":("Revoke","撤銷"),
     "dashboard.confirm_revoke":(
         "Revoke this credential?",
         "確定要撤銷這個憑證？",
@@ -226,6 +227,7 @@ _STRINGS:dict[str,tuple[str,str]]={
     "dashboard.add_passkey":("Add passkey","新增通行金鑰"),
     "dashboard.add_hardware":("Add hardware key","新增硬體金鑰"),
     "dashboard.account_recovery":("Account recovery","帳號復原"),
+    "dashboard.codes":("codes","組"),
     "dashboard.recovery_left":(
         "<strong>{n}</strong> unused recovery code(s).",
         "尚有 <strong>{n}</strong> 組未使用的復原碼。",
@@ -315,6 +317,7 @@ _STRINGS:dict[str,tuple[str,str]]={
     "recovery.email_reset":("Email reset token","Email 重設權杖"),
     "recovery.username":("Username","使用者名稱"),
     "recovery.send_link":("Send reset link","寄送重設連結"),
+    "recovery.open_reset":("Reset password","重設密碼"),
     "recovery.demo_email":("Demo email.","示範 Email。"),
     "recovery.demo_email_body":(
         "In production this link is emailed. It is shown here so the experiment "
@@ -454,6 +457,17 @@ _STRINGS:dict[str,tuple[str,str]]={
         "認證延遲與互動成本",
     ),
     "lab.u1_expected":("measured + KLM model","量測 + KLM 模型"),
+    # ------------------------------------------------------------------
+    # Cheatsheet
+    # ------------------------------------------------------------------
+    "cheatsheet.title":("Cheatsheet — AuthLab","備忘 — AuthLab"),
+    "cheatsheet.h1":("Cheatsheet","備忘"),
+    "cheatsheet.placeholder":(
+        "Type anything you need to keep, for example a TOTP secret.",
+        "輸入你要記下的內容，例如 TOTP secret。",
+    ),
+    "cheatsheet.save":("Save","儲存"),
+    "cheatsheet.saved":("Saved","已儲存"),
     # ------------------------------------------------------------------
     # Protocol inspector
     # ------------------------------------------------------------------

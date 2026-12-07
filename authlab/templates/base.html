@@ -13,6 +13,7 @@
     <a href="{{ url_for('pages.index') }}">{{ t('nav.overview') }}</a>
     {% if current_user %}
       <a href="{{ url_for('pages.dashboard') }}">{{ t('nav.dashboard') }}</a>
+      <a href="{{ url_for('cheatsheet.cheatsheet') }}">{{ t('nav.cheatsheet') }}</a>
       <a href="{{ url_for('pages.protocol') }}">{{ t('nav.protocol') }}</a>
       {% if config.LAB_MODE %}<a href="{{ url_for('pages.lab') }}">{{ t('nav.lab') }}</a>{% endif %}
       <form method="post" action="{{ url_for('auth.logout') }}" class="inline">
@@ -44,10 +45,6 @@
   {% block content %}{% endblock %}
 </main>
 
-<footer class="foot">
-  <span>{{ t('footer.note') }}</span>
-  {% if config.LAB_MODE %}<span class="pill lab">{{ t('footer.lab_mode') }}</span>{% endif %}
-</footer>
 <script>
   window.AuthLabI18n = {
     waiting: {{ t('js.waiting')|tojson }},

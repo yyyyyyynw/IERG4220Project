@@ -75,6 +75,7 @@ def create_app(test_config:dict|None=None)->Flask:
     app.teardown_appcontext(close_db)
 
     from .routes.auth import bp as auth_bp
+    from .routes.cheatsheet import bp as cheatsheet_bp
     from .routes.lab import bp as lab_bp
     from .routes.pages import bp as pages_bp
     from .routes.passkeys import bp as passkeys_bp
@@ -84,6 +85,7 @@ def create_app(test_config:dict|None=None)->Flask:
     app.register_blueprint(auth_bp)
     app.register_blueprint(passkeys_bp)
     app.register_blueprint(recovery_bp)
+    app.register_blueprint(cheatsheet_bp)
     app.register_blueprint(lab_bp)
 
     @app.context_processor

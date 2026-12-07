@@ -107,6 +107,12 @@ CREATE TABLE IF NOT EXISTS throttle (
     window_start REAL NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS cheatsheets (
+    user_id    INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    body       TEXT NOT NULL DEFAULT '',
+    updated_at REAL NOT NULL
+);
+
 CREATE INDEX IF NOT EXISTS idx_credentials_user ON credentials(user_id);
 CREATE INDEX IF NOT EXISTS idx_sessions_user ON sessions(user_id);
 CREATE INDEX IF NOT EXISTS idx_audit_ts ON audit_log(ts);

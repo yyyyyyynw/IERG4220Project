@@ -3,9 +3,7 @@
 {% block content %}
 <section class="page-head">
   <div>
-    <p class="eyebrow">{{ t('lab.eyebrow') }}</p>
     <h1>{{ t('lab.h1') }}</h1>
-    <p class="lede">{{ t('lab.lede') }}</p>
   </div>
   <span class="pill {{ 'lab' if lab_mode else '' }}">{{ t('lab.lab_mode') if lab_mode else t('lab.lab_off') }}</span>
 </section>
@@ -24,9 +22,6 @@
     <h2>{{ t('lab.run_experiments') }}</h2>
     <pre class="code">python experiments/run_experiments.py
 python experiments/analyze.py</pre>
-    <p class="muted">{{ t('lab.results_written') }} <code>experiments/results/</code>
-       {{ t('lab.figures_written') }} <code>figures/</code>{{ t('lab.period') }}</p>
-    <p class="small muted">{{ t('lab.harness_note') }}</p>
   </section>
 </div>
 

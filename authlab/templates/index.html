@@ -2,9 +2,7 @@
 {% block title %}{{ t('index.title') }}{% endblock %}
 {% block content %}
 <section class="hero">
-  <p class="eyebrow">{{ t('index.eyebrow') }}</p>
-  <h1>{{ t('index.h1a') }}<br>{{ t('index.h1b') }}</h1>
-  <p class="lede">{{ t('index.lede')|safe }}</p>
+  <h1>{{ t('index.h1a') }}</h1>
   <div class="actions">
     <a class="btn primary" href="{{ url_for('auth.register') }}">{{ t('index.create_test_account') }}</a>
     <a class="btn" href="{{ url_for('auth.login') }}">{{ t('index.signin') }}</a>
@@ -13,45 +11,8 @@
 </section>
 
 <section class="grid three">
-  <article class="card">
-    <span class="tag">{{ t('index.tag_know') }}</span>
-    <h2>{{ t('index.totp_title') }}</h2>
-    <p>{{ t('index.totp_desc') }}</p>
-    <ul class="ticks">
-      <li class="bad">{{ t('index.totp_bad1') }}</li>
-      <li class="bad">{{ t('index.totp_bad2') }}</li>
-      <li class="good">{{ t('index.totp_good1') }}</li>
-    </ul>
-  </article>
-  <article class="card">
-    <span class="tag">{{ t('index.tag_synced') }}</span>
-    <h2>{{ t('index.passkey_title') }}</h2>
-    <p>{{ t('index.passkey_desc') }}</p>
-    <ul class="ticks">
-      <li class="good">{{ t('index.passkey_good1') }}</li>
-      <li class="good">{{ t('index.passkey_good2') }}</li>
-      <li class="warn">{{ t('index.passkey_warn1') }}</li>
-    </ul>
-  </article>
-  <article class="card">
-    <span class="tag">{{ t('index.tag_have') }}</span>
-    <h2>{{ t('index.hw_title') }}</h2>
-    <p>{{ t('index.hw_desc') }}</p>
-    <ul class="ticks">
-      <li class="good">{{ t('index.hw_good1') }}</li>
-      <li class="good">{{ t('index.hw_good2') }}</li>
-      <li class="warn">{{ t('index.hw_warn1') }}</li>
-    </ul>
-  </article>
-</section>
-
-<section class="panel">
-  <h2>{{ t('index.measure_title') }}</h2>
-  <div class="metrics">
-    <div><strong>{{ t('index.m_phishing') }}</strong><span>{{ t('index.m_phishing_desc') }}</span></div>
-    <div><strong>{{ t('index.m_replay') }}</strong><span>{{ t('index.m_replay_desc') }}</span></div>
-    <div><strong>{{ t('index.m_recovery') }}</strong><span>{{ t('index.m_recovery_desc') }}</span></div>
-    <div><strong>{{ t('index.m_usability') }}</strong><span>{{ t('index.m_usability_desc') }}</span></div>
-  </div>
+  <a class="card choice" href="{{ url_for('auth.login', method='password') }}"><h2>{{ t('index.totp_title') }}</h2></a>
+  <a class="card choice" href="{{ url_for('auth.login', method='passkey') }}"><h2>{{ t('index.passkey_title') }}</h2></a>
+  <a class="card choice" href="{{ url_for('auth.login', method='hardware') }}"><h2>{{ t('index.hw_title') }}</h2></a>
 </section>
 {% endblock %}

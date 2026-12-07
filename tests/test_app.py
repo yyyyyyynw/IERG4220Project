@@ -112,3 +112,14 @@ def test_protocol_page_renders_recorded_ceremony(app, client):
     response = client.get(f"/protocol?id={ceremony_id}")
     assert response.status_code == 200
     assert "cred-1" in response.get_data(as_text=True)
+
+
+def test_cheatsheet_roundtrip(client):
+    registered_client(client)
+    response = client.post(
+        "/cheatsheet",
+        data={"body": "demo01 totp: JBSWY3DPEHPK3PXP"},
+        follow_redirects=True,
+    )
+    assert response.status_code == 200
+    assert b"demo01 totp: JBSWY3DPEHPK3PXP" in response.data

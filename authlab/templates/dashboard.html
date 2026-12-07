@@ -2,12 +2,9 @@
 {% block title %}{{ t('dashboard.title') }}{% endblock %}
 {% block content %}
 <section class="page-head">
-  <div>
-    <p class="eyebrow">{{ t('dashboard.signed_in_with', method=user.session_method|method_label) }}</p>
-    <h1>{{ user.username }}</h1>
-    <p class="lede">{{ t('dashboard.lede') }}</p>
-  </div>
+  <h1>{{ user.username }}</h1>
   <span class="head-actions">
+    <a class="btn small" href="{{ url_for('cheatsheet.cheatsheet') }}">{{ t('nav.cheatsheet') }}</a>
     <a class="btn small" href="{{ url_for('pages.protocol') }}">{{ t('protocol.open') }}</a>
     <span class="pill good">{{ t('dashboard.session_active') }}</span>
   </span>
@@ -16,7 +13,6 @@
 {% if error %}<div class="flash error">{{ error|tr }}</div>{% endif %}
 {% if user.session_method == 'recovery_code' %}
   <div class="warn-box">
-    {{ t('dashboard.recovery_warning') }}
     <form method="post" action="{{ url_for('recovery.recovery_change_password') }}" class="form inline-form">
       <input name="password" type="password" placeholder="{{ t('dashboard.new_password') }}" required>
       <input name="confirm" type="password" placeholder="{{ t('dashboard.confirm') }}" required>
@@ -42,15 +38,13 @@
           <td>
             <form method="post" action="{{ url_for('passkeys.revoke_credential', credential_id=c.id) }}"
                   onsubmit='return confirm({{ t("dashboard.confirm_revoke")|tojson }})'>
-              <button class="linklike danger" type="submit">{{ t('dashboard.revoke') }}</button>
+              <button class="btn small danger" type="submit">{{ t('dashboard.revoke') }}</button>
             </form>
           </td>
         </tr>
       {% endfor %}
       </tbody>
     </table>
-    {% else %}
-      <p class="muted">{{ t('dashboard.no_credentials') }}</p>
     {% endif %}
     <div class="button-row">
       <button id="dashboard-enroll-passkey" class="btn primary small" type="button">{{ t('dashboard.add_passkey') }}</button>
@@ -61,8 +55,7 @@
 
   <section class="card">
     <h2>{{ t('dashboard.account_recovery') }}</h2>
-    <p>{{ t('dashboard.recovery_left', n=recovery_left)|safe }}</p>
-    <p class="muted small">{{ t('dashboard.recovery_note') }}</p>
+    <p class="count">{{ recovery_left }} <span>{{ t('dashboard.codes') }}</span></p>
     <a class="btn small" href="{{ url_for('recovery.recovery_home') }}">{{ t('dashboard.open_recovery') }}</a>
     <form method="post" action="{{ url_for('recovery.revoke_everything') }}"
           onsubmit='return confirm({{ t("dashboard.confirm_revoke_all")|tojson }})'>

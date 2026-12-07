@@ -2,11 +2,7 @@
 {% block title %}{{ t('recovery.title') }}{% endblock %}
 {% block content %}
 <section class="page-head">
-  <div>
-    <p class="eyebrow">{{ t('recovery.eyebrow') }}</p>
-    <h1>{{ t('recovery.h1') }}</h1>
-    <p class="lede">{{ t('recovery.lede') }}</p>
-  </div>
+  <h1>{{ t('recovery.h1') }}</h1>
 </section>
 
 <div class="grid two" id="recovery-panels">
@@ -20,17 +16,12 @@
       <button id="recovery-request-submit" class="btn primary" type="submit">{{ t('recovery.send_link') }}</button>
     </form>
     {% if reset_link %}
-      <div class="warn-box">
-        <strong>{{ t('recovery.demo_email') }}</strong> {{ t('recovery.demo_email_body') }}
-        <a id="reset-link" href="{{ reset_link }}">{{ reset_link }}</a>
-      </div>
+      <a id="reset-link" class="btn primary" href="{{ reset_link }}">{{ t('recovery.open_reset') }}</a>
     {% endif %}
-    <p class="small muted">{{ t('recovery.token_note') }}</p>
   </section>
 
   <section class="card form">
     <h2>{{ t('recovery.recovery_code') }}</h2>
-    <p class="muted">{{ t('recovery.code_desc') }}</p>
     <form method="post" action="{{ url_for('recovery.recovery_code_login') }}">
       <label for="recovery-code-username">{{ t('recovery.username') }}</label>
       <input id="recovery-code-username" name="username" required>
@@ -38,7 +29,6 @@
       <input id="recovery-code" name="code" placeholder="XXXX-XXXX" autocomplete="off" required>
       <button id="recovery-code-submit" class="btn primary" type="submit">{{ t('recovery.use_code') }}</button>
     </form>
-    <p class="small muted">{{ t('recovery.code_note') }}</p>
   </section>
 </div>
 {% endblock %}

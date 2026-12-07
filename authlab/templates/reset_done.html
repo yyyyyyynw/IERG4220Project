@@ -3,16 +3,13 @@
 {% block content %}
 <section class="auth-shell wide">
   <div class="auth-copy">
-    <p class="eyebrow">{{ t('reset_done.eyebrow') }}</p>
     <h1>{{ t('reset_done.h1') }}</h1>
-    <p>{{ t('reset_done.lede') }}</p>
     <a class="btn primary" href="{{ url_for('auth.login') }}">{{ t('reset_done.continue') }}</a>
   </div>
   <div class="card">
     <h2>{{ t('reset_done.new_secret') }}</h2>
     <img class="qr" src="{{ qr }}" alt="{{ t('reset_done.qr_alt') }}">
     <p class="mono secret">{{ secret }}</p>
-    <p class="small muted">{{ t('reset_done.note') }}</p>
   </div>
 </section>
 {% endblock %}

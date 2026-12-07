@@ -99,7 +99,7 @@ Run:
 
 ```bash
 .\.venv\Scripts\python.exe -m pytest -q
-# 14 passed
+# 15 passed
 ```
 
 ### 4:20 — Show the deployment

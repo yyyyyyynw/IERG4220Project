@@ -3,9 +3,8 @@
 {% block content %}
 <section class="auth-shell">
   <div class="auth-copy">
-    <p class="eyebrow">{{ t('reset.eyebrow') }}</p>
     <h1>{{ t('reset.h1') }}</h1>
-    <p>{{ t('reset.lede', username=username|e)|safe }}</p>
+    <p class="mono small">{{ username }}</p>
   </div>
   <form class="card form" method="post" action="{{ url_for('recovery.reset', token=token) }}">
     {% if error %}<div class="flash error">{{ error|tr }}</div>{% endif %}

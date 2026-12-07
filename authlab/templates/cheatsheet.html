@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ t('cheatsheet.title') }}{% endblock %}
+{% block content %}
+<section class="page-head">
+  <h1>{{ t('cheatsheet.h1') }}</h1>
+</section>
+<form class="card form" method="post" action="{{ url_for('cheatsheet.cheatsheet') }}">
+  {% if saved %}<div class="flash info">{{ t('cheatsheet.saved') }}</div>{% endif %}
+  <textarea id="cheatsheet-body" name="body" rows="18" autocomplete="off"
+            spellcheck="false" placeholder="{{ t('cheatsheet.placeholder') }}">{{ body }}</textarea>
+  <button class="btn primary" type="submit">{{ t('cheatsheet.save') }}</button>
+</form>
+{% endblock %}
